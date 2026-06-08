@@ -1,0 +1,1187 @@
+{
+  "info": {
+    "_postman_id": "baeb719d-622e-4355-9f10-fd97bdef41f0",
+    "name": "Court Reservation API",
+    "description": "API collection for the Court Reservation System. Import this file into Postman to test all endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54804309",
+    "_collection_link": "https://go.postman.co/collection/54804309-baeb719d-622e-4355-9f10-fd97bdef41f0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Court Types",
+      "item": [
+        {
+          "name": "Get All Court Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types?isCancel=N",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types"
+              ],
+              "query": [
+                {
+                  "key": "isCancel",
+                  "value": "N"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Court Type By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Court Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"courtTypeName\": \"Badminton\",\n    \"description\": \"Indoor badminton courts\",\n    \"sequence\": 1,\n    \"createdBy\": \"12345\",\n    \"imgUuid\": \"b4099451-adff-439f-94d2-3357b273045a\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Court Type",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"courtTypeName\": \"Badminton Updated\",\n    \"description\": \"Updated description\",\n    \"sequence\": 2,\n    \"updatedBy\": \"12345\",\n    \"imgUuid\": \"b4099451-adff-439f-94d2-3357b273045a\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Court Type (Soft)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"updatedBy\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Courts",
+      "item": [
+        {
+          "name": "Get All Courts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts?courtTypeId=1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts"
+              ],
+              "query": [
+                {
+                  "key": "courtTypeId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Court By ID (with slots)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Court with Slots",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"courtTypeId\": 1,\n    \"courtName\": \"Court 1\",\n    \"startReserveDate\": \"2026-01-01\",\n    \"endReserveDate\": \"2026-12-31\",\n    \"startReserveTime\": \"08:00\",\n    \"endReserveTime\": \"20:00\",\n    \"slotTime\": 60,\n    \"maxSlot\": 12,\n    \"sequence\": 1,\n    \"reserveMaxSlot\": 2,\n    \"slotPrice\": 50.00,\n    \"createdBy\": \"12345\",\n    \"slots\": [\n        { \"startTime\": \"08:00\", \"endTime\": \"09:00\", \"sequence\": 1 },\n        { \"startTime\": \"09:00\", \"endTime\": \"10:00\", \"sequence\": 2 },\n        { \"startTime\": \"10:00\", \"endTime\": \"11:00\", \"sequence\": 3 },\n        { \"startTime\": \"11:00\", \"endTime\": \"12:00\", \"sequence\": 4 },\n        { \"startTime\": \"13:00\", \"endTime\": \"14:00\", \"sequence\": 5 },\n        { \"startTime\": \"14:00\", \"endTime\": \"15:00\", \"sequence\": 6 }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Court",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"courtName\": \"Court 1 Updated\",\n    \"endReserveDate\": \"2027-12-31\",\n    \"slotPrice\": 75.00\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Court (Archive to History)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"canceledBy\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Court Slots",
+      "item": [
+        {
+          "name": "Get Slots by Court",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/slots",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "slots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Slot to Court",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"startTime\": \"15:00\",\n    \"endTime\": \"16:00\",\n    \"sequence\": 7,\n    \"createdBy\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/slots",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "slots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Slot",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"startTime\": \"15:30\",\n    \"endTime\": \"16:30\",\n    \"sequence\": 7\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/slots/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "slots",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Slot (Archive to History)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"canceledBy\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/slots/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "slots",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Availability",
+      "item": [
+        {
+          "name": "Get Availability by Court Type (All Courts)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/court-types/1/availability?date=2026-05-10",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "court-types",
+                "1",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-05-10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Availability (Single Court, Single Date)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/availability?date=2026-05-10",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-05-10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Availability (Single Court, Date Range)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/courts/1/availability-range?startDate=2026-05-01&endDate=2026-05-07",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "courts",
+                "1",
+                "availability-range"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-07"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking (Temporary Hold)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"slotId\": 1,\n    \"reserveDate\": \"2026-05-10\",\n    \"userId\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/bookings",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/bookings?userId=12345",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "bookings"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "12345"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Booking By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/bookings/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "bookings",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm Booking (After Payment)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"userTypeId\": 1,\n    \"isPay\": \"Y\",\n    \"createdBy\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/bookings/1/confirm",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "bookings",
+                "1",
+                "confirm"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"userId\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/bookings/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "bookings",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reserves",
+      "item": [
+        {
+          "name": "Get User Reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserves?userId=12345&upcoming=true",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserves"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "12345"
+                },
+                {
+                  "key": "upcoming",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reservation By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserves/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserves",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"canceledBy\": \"12345\",\n    \"remarks\": \"Cannot make it\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserves/1/cancel",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserves",
+                "1",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reserve Slots (Event Override)",
+      "item": [
+        {
+          "name": "Get Event Blocked Slots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserve-slots?eventId=1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserve-slots"
+              ],
+              "query": [
+                {
+                  "key": "eventId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block Slots for Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"eventId\": 1,\n    \"slots\": [\n        { \"slotId\": 1, \"reserveDate\": \"2026-05-10\" },\n        { \"slotId\": 2, \"reserveDate\": \"2026-05-10\" },\n        { \"slotId\": 1, \"reserveDate\": \"2026-05-11\" }\n    ],\n    \"createdBy\": \"99999\"\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserve-slots",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserve-slots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Slot Block",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/reserve-slots/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "reserve-slots",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Get User Tickets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/tickets?userId=12345&isUsed=N",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "tickets"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "12345"
+                },
+                {
+                  "key": "isUsed",
+                  "value": "N"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Ticket By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/tickets/1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "tickets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Use Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"slotId\": 3,\n    \"reserveDate\": \"2026-06-15\",\n    \"userId\": \"12345\",\n    \"userTypeId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/tickets/1/use",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "tickets",
+                "1",
+                "use"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "File Management",
+      "item": [
+        {
+          "name": "Upload Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/path/to/image.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/upload",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Image by UUID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "image/*",
+                "description": "Endpoint returns raw binary image data, not JSON"
+              }
+            ],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/image/99000307-bf06-43e4-83ba-c85320299bde",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "image",
+                "99000307-bf06-43e4-83ba-c85320299bde"
+              ]
+            },
+            "description": "Returns raw binary image data (PNG/JPG/etc). Response headers include Content-Type, Content-Disposition (inline), and Cache-Control (24h). Use directly in HTML <img> tag src. In Postman, use 'Send and download' to save the image file, or 'Preview' to view the image visually."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin Reports",
+      "item": [
+        {
+          "name": "Court History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/court-history?courtId=1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "court-history"
+              ],
+              "query": [
+                {
+                  "key": "courtId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Slot History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/slot-history?courtId=1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "slot-history"
+              ],
+              "query": [
+                {
+                  "key": "courtId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Booking History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/booking-history?startDate=2026-05-01&endDate=2026-05-31",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "booking-history"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reserve History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/reserve-history?startDate=2026-05-01&endDate=2026-05-31",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "reserve-history"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Canceled Reserves",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/canceled-reserves?startDate=2026-05-01&endDate=2026-05-31",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "canceled-reserves"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "All Tickets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/all-tickets?isUsed=N&courtTypeId=1",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "all-tickets"
+              ],
+              "query": [
+                {
+                  "key": "isUsed",
+                  "value": "N"
+                },
+                {
+                  "key": "courtTypeId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{domain}}/{{project}}/{{version}}/reservation/admin/dashboard",
+              "host": [
+                "{{domain}}"
+              ],
+              "path": [
+                "{{project}}",
+                "{{version}}",
+                "reservation",
+                "admin",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "domain",
+      "value": "https://sportscenter.medicine.psu.ac.th/apis"
+    },
+    {
+      "key": "project",
+      "value": "SportsCenterAPI"
+    },
+    {
+      "key": "version",
+      "value": "v1"
+    }
+  ]
+}
