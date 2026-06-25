@@ -18,7 +18,7 @@
             </div>
           </div>
           <div class="cal-weekdays">
-            <span v-for="d in ['S','M','T','W','TH','F','S']" :key="d">{{ d }}</span>
+            <span v-for="d in ['อา.','จ','อ','พ','พฤ','ศ','ส']" :key="d">{{ d }}</span>
           </div>
           <div class="calendar-grid">
             <span

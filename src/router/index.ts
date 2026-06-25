@@ -46,6 +46,8 @@ const routes = [
     component: ReservePage,
   },
 
+  
+
   {
   path: "/reserve/:sport",
   name: "reserve-detail",

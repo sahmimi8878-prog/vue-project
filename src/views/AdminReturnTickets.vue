@@ -1,5 +1,5 @@
 <template>
-<div>
+<div class="page-wrapper">
   <NavBarAdmin />
   <div class="admin-page">
     <h1>คืน Tickets ให้ผู้ใช้งาน</h1>
@@ -85,7 +85,7 @@
                   <td>
                     <div class="sport-cell">
                       <img
-                        :src="item.sport === 'football' ? footballImg : shuttlecockImg"
+                        :src="item.sport === 'football' ? Football : shuttlecock"
                         class="sport-mini"
                         alt=""
                       />
@@ -254,6 +254,7 @@
       </div>
     </div>
   </Transition>
+  <FooterSection/>
 </div>
 </template>
 
@@ -384,13 +385,20 @@ const recentReturns = ref([
 </script>
 
 <style scoped>
-.admin-page {
-  padding: 28px 32px 80px; /* ✅ แก้จาก padding-bottom: 80 px (มีช่องว่าง) */
+
+.page-wrapper {
   min-height: 100vh;
   background-image: url('../assets/background.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-page {
+  padding: 28px 32px 80px; /* ✅ แก้จาก padding-bottom: 80 px (มีช่องว่าง) */
   display: flex;
   flex-direction: column;
 }

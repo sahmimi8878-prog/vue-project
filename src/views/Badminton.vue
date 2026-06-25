@@ -122,7 +122,7 @@
           <div class="payment-section">
             <p class="payment-title">สรุปการชำระเงิน</p>
             <img
-              :src="selectedSport === 'badminton' ? shuttlecock : football"
+              :src="selectedSport === 'badminton' ? shuttlecock : Football"
               class="sport-icon-img"
               alt="sport"
             />
@@ -208,7 +208,7 @@ const todayColor = computed(() => dayColors[todayDay.value])
 
 // ===== Sport — รับจาก query param =====
 const selectedSport = ref<string>(
-  (route.query.sport as string) || 'badminton'
+  (route.query.sport as string) || 'badminton'  // รับจาก ?sport=
 )
 
 const badmintonCourts = [

@@ -93,7 +93,7 @@ const dayColors: Record<number, string> = {
 const todayColor = computed(() => dayColors[todayDay.value])
 
 const selectSport = (sport: string) => {
-  router.push(`/reserve/${sport}`)
+  router.push(`/reserve/badminton?sport=${sport}`)  // ✅ ส่ง sport เป็น query
 }
 </script>
 
@@ -105,6 +105,8 @@ const selectSport = (sport: string) => {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+   display: flex;
+  flex-direction: column; 
 
 }
 
